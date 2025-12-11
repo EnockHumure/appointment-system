@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leader Appointment System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-container">
+                <h2>AppointmentPro</h2>
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#leaders">Leaders</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#why-choose">Why Choose Us</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="login.html">Admin Login</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Leader Appointment System</h1>
+                <p>Schedule meetings with our leadership team efficiently</p>
+                <button onclick="scrollToLeaders()" class="cta-btn">Book Now</button>
+            </div>
+        </section>
+
+        <section id="leaders" class="leaders-section">
+            <div class="container">
+                <h2>Our Leadership Team</h2>
+                
+                <!-- Photo Slider with text overlay -->
+                <div class="photo-slider">
+                    <button class="slider-btn prev-btn" onclick="prevSlide()" aria-label="Previous slide">❮</button>
+                    <button class="slider-btn next-btn" onclick="nextSlide()" aria-label="Next slide">❯</button>
+                    
+                    <div class="slides-container" id="slidesContainer" role="img" aria-label="Company showcase">
+                        <div class="slide">
+                            <img src="gallery-/photo1.jpg" alt="Company welcome photo">
+                            <div class="slide-overlay">
+                                <h3>Welcome to Our Company</h3>
+                                <p>Excellence in Leadership and Innovation</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="gallery-/photo2.jpg" alt="Professional excellence photo">
+                            <div class="slide-overlay">
+                                <h3>Professional Excellence</h3>
+                                <p>Committed to Quality and Success</p>
+                            </div>
+                        </div>
+                        <div class="slide">
+                            <img src="gallery-/photo3.jpg" alt="Future vision photo">
+                            <div class="slide-overlay">
+                                <h3>Future Vision</h3>
+                                <p>Building Tomorrow's Solutions Today</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Static Leaders -->
+                <div class="leaders-grid">
+                    <article class="leader-card">
+                        <img src="gallery-/Me Enock.jpeg" alt="HUMURE ENOCK - CEO">
+                        <h3>HUMURE ENOCK</h3>
+                        <p>Chief Executive Officer</p>
+                        <button onclick="openAppointment('CEO', 'HUMURE ENOCK')" class="book-btn">Book Appointment</button>
+                    </article>
+                    <article class="leader-card">
+                        <img src="gallery-/gavin.jpg" alt="MR GAVIN - HR Manager">
+                        <h3>MR GAVIN</h3>
+                        <p>HR Manager</p>
+                        <button onclick="openAppointment('HR Manager', 'MR GAVIN')" class="book-btn">Book Appointment</button>
+                    </article>
+                    <article class="leader-card">
+                        <img src="gallery-/gaju.jpg" alt="GAJU - Operations Manager">
+                        <h3>GAJU</h3>
+                        <p>Operations Manager</p>
+                        <button onclick="openAppointment('Operations Manager', 'GAJU')" class="book-btn">Book Appointment</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Appointment Modal -->
+        <dialog id="appointmentModal" class="modal" aria-labelledby="modal-title">
+            <div class="modal-content">
+                <button class="close" onclick="closeModal()" aria-label="Close modal">&times;</button>
+                <h2 id="modal-title">Book Appointment</h2>
+                <div id="successMessage" class="success-msg" style="display:none;" role="alert">
+                    <p>✓ Appointment request submitted successfully!</p>
+                </div>
+                <form id="appointmentForm" novalidate>
+                    <input type="hidden" id="leaderPosition" name="position">
+                    <input type="hidden" id="leaderName" name="leader">
+                    
+                    <div class="form-step">
+                        <label for="clientName">Your Full Name *</label>
+                        <input type="text" name="client_name" id="clientName" required 
+                            minlength="2" maxlength="50" autocomplete="name">
+                        <span class="error" id="nameError" role="alert"></span>
+                    </div>
+                    
+                    <div class="form-step">
+                        <label for="email">Email Address *</label>
+                        <input type="email" name="email" id="email" required 
+                            autocomplete="email">
+                        <span class="error" id="emailError" role="alert"></span>
+                    </div>
+                    
+                    <div class="form-step">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" name="phone" id="phone" required 
+                            pattern="[0-9+\-\s()]+" autocomplete="tel">
+                        <span class="error" id="phoneError" role="alert"></span>
+                    </div>
+                    
+                    <div class="form-step">
+                        <label for="date">Appointment Date *</label>
+                        <input type="date" name="date" id="date" required>
+                        <span class="error" id="dateError" role="alert"></span>
+                    </div>
+                    
+                    <div class="form-step">
+                        <label for="time">Preferred Time *</label>
+                        <input type="time" name="time" id="time" required 
+                            min="08:00" max="18:00">
+                        <span class="error" id="timeError" role="alert"></span>
+                    </div>
+                    
+                    <div class="form-step">
+                        <label for="purpose">Meeting Purpose *</label>
+                        <textarea name="purpose" id="purpose" rows="3" required 
+                                minlength="10" maxlength="500"
+                                placeholder="Briefly describe the purpose of your meeting"></textarea>
+                        <span class="error" id="purposeError" role="alert"></span>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <span class="btn-text">Submit Appointment Request</span>
+                        <span class="btn-loading" style="display:none;">Submitting...</span>
+                    </button>
+                </form>
+            </div>
+        </dialog>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2>About AppointmentPro</h2>
+                <div class="about-content">
+                    <p>We are a leading organization committed to excellence and innovation.
+                        <br> Our leadership team brings decades of experience across various industries, 
+                    <br>ensuring strategic guidance and operational excellence.</p>
+                    
+                    <div class="features-grid">
+                        <article class="feature-card">
+                            <h3> Expert Leadership</h3>
+                            <p>Meet with seasoned professionals who understand your business needs</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3 Quick Scheduling</h3>
+                            <p>Book appointments instantly with our streamlined booking system</p>
+                        </article>
+                        <article class="feature-card">
+                            <h3> Secure & Confidential</h3>
+                            <p>Your information and meetings are completely secure and private</p>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="why-choose" class="why-choose-section">
+            <div class="container">
+                <h2>Why Choose Us?</h2>
+                <div class="why-grid">
+                    <article class="why-card">
+                        <h3> Proven Track Record</h3>
+                        <p>Over 10 years of successful business leadership and client satisfaction</p>
+                    </article>
+                    <article class="why-card">
+                        <h3> Innovation Focus</h3>
+                        <p>We stay ahead of industry trends to provide cutting-edge solutions</p>
+                    </article>
+                    <article class="why-card">
+                        <h3> Personalized Service</h3>
+                        <p>Every meeting is tailored to your specific needs and objectives</p>
+                    </article>
+                    <article class="why-card">
+                        <h3> Results Driven</h3>
+                        <p>We focus on delivering measurable outcomes for your business</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <h2>Get In Touch</h2>
+                <div class="contact-content">
+                    <address class="contact-info">
+                        <div class="contact-item">
+                            <h3> Location</h3>
+                            <p>123 Business District<br>Kigali, Rwanda</p>
+                        </div>
+                        <div class="contact-item">
+                            <h3> Phone</h3>
+                            <p><a href="tel:+250788123456">+250 788 123 456</a><br>
+                               <a href="tel:+250788654321">+250 788 654 321</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h3> Email</h3>
+                            <p><a href="mailto:info@appointmentpro.com">info@appointmentpro.com</a><br>
+                               <a href="mailto:support@appointmentpro.com">support@appointmentpro.com</a></p>
+                        </div>
+                        <div class="contact-item">
+                            <h3>🕒 Business Hours</h3>
+                            <time>Mon - Fri: 8:00 AM - 6:00 PM<br>Sat: 9:00 AM - 2:00 PM</time>
+                        </div>
+                    </address>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>AppointmentPro</h3>
+                    <p>Your trusted partner for professional leadership meetings and business consultations.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i></i></a>
+                        <a href="#" aria-label="Twitter"><i></i></a>
+                        <a href="#" aria-label="LinkedIn"><i></i></a>
+                        <a href="#" aria-label="Instagram"><i></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#leaders">Our Leaders</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Business Consultation</a></li>
+                        <li><a href="#">Strategic Planning</a></li>
+                        <li><a href="#">Leadership Coaching</a></li>
+                        <li><a href="#">Team Development</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <address>
+                        <p> we are here to make work easy<br>Kigali, Rwanda</p>
+                        <p> <a href="tel:+250788123456">+250 788 123 456</a></p>
+                        <p> <a href="mailto:info@appointmentpro.com">info@appointmentpro.com</a></p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 AppointmentPro. All rights reserved.</p>
+                    <div class="footer-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
